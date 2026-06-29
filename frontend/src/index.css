@@ -1,0 +1,81 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: "Sora", ui-sans-serif, system-ui, sans-serif;
+  /* Warm light-gray canvas with a faint cyan radial fusion glow. */
+  background-color: #f1efea;
+  background-image:
+    radial-gradient(900px 520px at 82% -8%, rgba(34, 211, 238, 0.16), transparent 60%),
+    radial-gradient(720px 480px at 8% 108%, rgba(6, 182, 212, 0.12), transparent 60%),
+    linear-gradient(180deg, #f7f6f3 0%, #ecebe6 100%);
+  background-attachment: fixed;
+  color: #0f2b33;
+}
+
+/* Custom thin cyan scrollbars for the console feel. */
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+*::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.25);
+}
+*::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, rgba(34, 211, 238, 0.55), rgba(8, 145, 178, 0.55));
+  border-radius: 999px;
+}
+
+@layer components {
+  /* Reusable translucent cyber-glass surface. */
+  .glass {
+    @apply relative rounded-2xl border border-fusion-300/50 bg-white/45 backdrop-blur-md shadow-glass;
+  }
+  /* Inner glowing cyan hairline border overlay. */
+  .glass::after {
+    content: "";
+    @apply pointer-events-none absolute inset-0 rounded-2xl;
+    box-shadow: inset 0 0 0 1px rgba(34, 211, 238, 0.18),
+      inset 0 0 24px rgba(34, 211, 238, 0.08);
+  }
+  .glass-strong {
+    @apply relative rounded-2xl border border-fusion-300/60 bg-white/60 backdrop-blur-lg shadow-glass;
+  }
+  .label-eyebrow {
+    @apply text-[10px] font-semibold uppercase tracking-[0.32em] text-fusion-600/80;
+  }
+}
+
+@layer utilities {
+  /* Faint engineering grid used inside dark console surfaces. */
+  .bg-fusion-grid {
+    background-image:
+      linear-gradient(rgba(34, 211, 238, 0.10) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(34, 211, 238, 0.10) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+  .shimmer-surface {
+    background-image: linear-gradient(
+      110deg,
+      transparent 25%,
+      rgba(255, 255, 255, 0.55) 50%,
+      transparent 75%
+    );
+    background-size: 200% 100%;
+  }
+  .text-balance {
+    text-wrap: balance;
+  }
+}

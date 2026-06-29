@@ -1,0 +1,19 @@
+# Netlify configuration for the AegisMind dashboard (frontend only).
+# The backend (FastAPI + PyTorch) is deployed separately on Hugging Face Spaces;
+# set VITE_API_BASE in Netlify's UI (Site settings → Environment variables) to
+# that backend's URL before building.
+
+[build]
+  base = "frontend"
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+# Single-page app: route every path back to index.html so client-side
+# rendering works on refresh/deep-links.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

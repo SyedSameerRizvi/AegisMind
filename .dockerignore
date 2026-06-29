@@ -1,0 +1,15 @@
+# Keep the backend image small — exclude the frontend and local cruft.
+frontend/
+.qdrant_local/
+.cache/
+__pycache__/
+**/__pycache__/
+*.pyc
+.env
+.git/
+.gitignore
+README.md
+DEPLOYMENT.md
+*.md
+.venv/
+venv/

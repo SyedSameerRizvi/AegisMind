@@ -1,0 +1,33 @@
+# ── Secrets (NEVER commit) ──────────────────────────────────────────────
+.env
+.env.*
+!.env.example
+*.key
+
+# ── Python ──────────────────────────────────────────────────────────────
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.mypy_cache/
+
+# ── Runtime data / caches ───────────────────────────────────────────────
+.qdrant_local/
+.cache/
+.fastembed_cache/
+*.log
+
+# ── Node / frontend build ───────────────────────────────────────────────
+node_modules/
+frontend/node_modules/
+frontend/dist/
+dist/
+.vite/
+
+# ── OS / editor ─────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
